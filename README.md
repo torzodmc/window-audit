@@ -62,16 +62,15 @@ proxy are testing tools. Only use them on servers you own or administer.
 Node **>= 22** and pnpm 10:
 
 ```bash
+git clone https://github.com/torzodmc/window-audit.git
+cd window-audit
 pnpm install
 pnpm build
 ```
 
-The packages are GitHub-only for `0.1.0`; install them from this workspace:
-
-```bash
-pnpm add @window-audit/core @window-audit/journal
-# inside this repo, use "workspace:*"
-```
+`0.1.0` is GitHub-only: the packages are not published to npm. Run the CLI from
+the workspace with `pnpm cli`, and consume the libraries through the workspace or
+local file dependencies after building.
 
 ## Quickstart
 
