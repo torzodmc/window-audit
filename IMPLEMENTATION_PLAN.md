@@ -4,7 +4,7 @@
 **Date:** 2026-12-10
 **Target release:** `0.1.0`
 **License:** MIT
-**Repo (proposed):** `github.com/johnpauladattu2/window-audit`
+**Repo (proposed):** `github.com/torzodmc/window-audit`
 **Scope decision:** Minecraft **1.20.0 and newer only** (state-ID protocol era).
 Legacy ≤1.16.5 support is explicitly out of scope.
 
@@ -1868,7 +1868,7 @@ for a small window and assert:
 
 ### 14.1 GitHub repository
 
-Repo (default assumption): `johnpauladattu2/window-audit`, **public**, MIT.
+Repo (default assumption): `torzodmc/window-audit`, **public**, MIT.
 `gh` is not installed, so publishing uses the GitHub API/tooling available to the
 agent (or `git push` with the user's credentials).
 
@@ -1993,7 +1993,7 @@ needs snapshots; proxy needs journal).
 
 Defaults chosen; the plan proceeds with them unless changed.
 
-1. **GitHub owner/name/visibility.** Default: `johnpauladattu2/window-audit`,
+1. **GitHub owner/name/visibility.** Default: `torzodmc/window-audit`,
    public.
 2. **First-release scope.** Default: full plan including proxy + mutator at
    `v0.1.0` (M0–M7). Faster option: core+journal+CLI `v0.1.0` after M5, proxy and

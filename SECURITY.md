@@ -9,7 +9,7 @@
 ## Reporting
 
 Please report suspected vulnerabilities privately to the maintainer
-(`johnpauladattu2` on GitHub) rather than in a public issue. Include a minimal
+(`torzodmc` on GitHub) rather than in a public issue. Include a minimal
 reproduction, affected package/version, and impact.
 
 ## Scope and expectations

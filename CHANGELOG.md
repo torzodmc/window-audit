@@ -23,5 +23,5 @@ semantic versioning.
   Microsoft upstream auth.
 - Fixtures for 1.20.4, 1.21.1 and 1.21.4.
 
-[Unreleased]: https://github.com/johnpauladattu2/window-audit/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/johnpauladattu2/window-audit/releases/tag/v0.1.0
+[Unreleased]: https://github.com/torzodmc/window-audit/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/torzodmc/window-audit/releases/tag/v0.1.0
