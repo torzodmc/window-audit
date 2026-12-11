@@ -1,0 +1,33 @@
+{
+  "schema": "window-audit.expected/1",
+  "version": "1.21.1",
+  "finalWindows": [
+    {
+      "id": 0,
+      "open": false,
+      "slotCount": 46,
+      "slotsHash": "sha256:54cff4bf3a5a6bd2cc42fcef2c40c31433adeeab5d2032234cda3a64c9c77212",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": null,
+      "activeGhosts": [],
+      "title": null
+    },
+    {
+      "id": 2,
+      "open": false,
+      "slotCount": 63,
+      "slotsHash": "sha256:d5630e72f1de3311d96c2fcf98ad4f03fe36b0daedf99ea2dc8b92768d8e2f0f",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": 0,
+      "activeGhosts": [],
+      "title": "Large chest"
+    }
+  ],
+  "clicks": [],
+  "resyncs": [],
+  "ghostsOpened": [],
+  "stats": {
+    "packets": 4,
+    "warnings": 0
+  }
+}

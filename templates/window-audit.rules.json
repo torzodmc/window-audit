@@ -1,0 +1,27 @@
+{
+  "$schema": "../schemas/window-audit.rules.schema.json",
+  "schema": "window-audit.rules/1",
+  "rules": [
+    {
+      "id": "drop-first-chest-content",
+      "match": {
+        "dir": "clientbound",
+        "name": "window_items",
+        "where": { "windowId": { "eq": 2 } }
+      },
+      "when": { "windowOpen": true },
+      "actions": [
+        { "type": "drop" },
+        { "type": "marker", "label": "dropped-content", "data": { "windowId": 2 } }
+      ],
+      "limit": 1,
+      "stop": true
+    },
+    {
+      "id": "delay-slot-updates",
+      "match": { "dir": "clientbound", "name": "set_slot" },
+      "actions": [{ "type": "delay", "ms": 250 }],
+      "limit": 10
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+services:
+  mc-1-20-4:
+    image: itzg/minecraft-server:java17
+    environment:
+      EULA: 'TRUE'
+      TYPE: PAPER
+      VERSION: '1.20.4'
+      ONLINE_MODE: 'FALSE'
+      MEMORY: 1G
+      LEVEL_TYPE: FLAT
+      GENERATE_STRUCTURES: 'false'
+      SEED: windowaudit
+      SPAWN_PROTECTION: '0'
+      ENFORCE_WHITELIST: 'FALSE'
+      VIEW_DISTANCE: '4'
+      SIMULATION_DISTANCE: '4'
+      DIFFICULTY: peaceful
+      ENABLE_RCON: 'false'
+    ports:
+      - '25574:25565'
+    healthcheck:
+      test: ['CMD', 'mc-health']
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  mc-1-21-1:
+    image: itzg/minecraft-server:java21
+    environment:
+      EULA: 'TRUE'
+      TYPE: PAPER
+      VERSION: '1.21.1'
+      ONLINE_MODE: 'FALSE'
+      MEMORY: 1G
+      LEVEL_TYPE: FLAT
+      GENERATE_STRUCTURES: 'false'
+      SEED: windowaudit
+      SPAWN_PROTECTION: '0'
+      ENFORCE_WHITELIST: 'FALSE'
+      VIEW_DISTANCE: '4'
+      SIMULATION_DISTANCE: '4'
+      DIFFICULTY: peaceful
+      ENABLE_RCON: 'false'
+    ports:
+      - '25575:25565'
+    healthcheck:
+      test: ['CMD', 'mc-health']
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  mc-1-21-4:
+    image: itzg/minecraft-server:java21
+    environment:
+      EULA: 'TRUE'
+      TYPE: PAPER
+      VERSION: '1.21.4'
+      ONLINE_MODE: 'FALSE'
+      MEMORY: 1G
+      LEVEL_TYPE: FLAT
+      GENERATE_STRUCTURES: 'false'
+      SEED: windowaudit
+      SPAWN_PROTECTION: '0'
+      ENFORCE_WHITELIST: 'FALSE'
+      VIEW_DISTANCE: '4'
+      SIMULATION_DISTANCE: '4'
+      DIFFICULTY: peaceful
+      ENABLE_RCON: 'false'
+    ports:
+      - '25576:25565'
+    healthcheck:
+      test: ['CMD', 'mc-health']
+      interval: 10s
+      timeout: 10s
+      retries: 12

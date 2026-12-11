@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://window-audit.dev/schemas/window-audit.config.schema.json",
+  "title": "Window Audit proxy config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["listen", "upstream", "version"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "listen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port"],
+      "properties": {
+        "host": { "type": "string", "default": "127.0.0.1" },
+        "port": { "type": "integer", "minimum": 0, "maximum": 65535 }
+      }
+    },
+    "upstream": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["host", "port"],
+      "properties": {
+        "host": { "type": "string" },
+        "port": { "type": "integer", "minimum": 1, "maximum": 65535 },
+        "auth": { "enum": ["offline", "microsoft"], "default": "offline" }
+      }
+    },
+    "version": { "type": "string" },
+    "recording": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean", "default": true },
+        "mode": { "enum": ["containers", "all", "off"], "default": "containers" },
+        "path": { "type": "string", "default": "journals/" },
+        "gzip": { "type": "boolean", "default": false },
+        "redaction": { "enum": ["none", "default", "strict"], "default": "default" },
+        "rotation": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "maxBytes": { "type": ["integer", "null"], "minimum": 1 },
+            "maxDurationMs": { "type": ["integer", "null"], "minimum": 1 }
+          }
+        }
+      }
+    },
+    "inspection": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pendingTimeoutMs": { "type": "integer", "minimum": 0, "default": 3000 },
+        "prediction": { "enum": ["packet", "off"], "default": "packet" },
+        "ignoreWindowTypes": {
+          "type": "array",
+          "items": { "type": ["string", "integer"] }
+        }
+      }
+    },
+    "rulesFile": { "type": ["string", "null"] },
+    "mutator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "script": { "type": ["string", "null"] },
+        "maxClicksPerSecond": { "type": "integer", "minimum": 0, "default": 20 }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "level": { "enum": ["debug", "info", "warn", "error"], "default": "info" },
+        "pretty": { "type": "boolean", "default": true }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "allowRemoteListen": { "type": "boolean", "default": false },
+        "maxSessions": { "type": "integer", "minimum": 1, "maximum": 128, "default": 8 },
+        "journalBufferRecords": { "type": "integer", "minimum": 1, "default": 100000 }
+      }
+    }
+  }
+}

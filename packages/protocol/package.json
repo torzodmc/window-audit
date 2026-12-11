@@ -1,0 +1,32 @@
+{
+  "name": "@window-audit/protocol",
+  "version": "0.1.0",
+  "description": "Version capabilities, packet mapping, item canonicalization and window layouts for window-audit",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --clean --target node22"
+  },
+  "dependencies": {
+    "minecraft-data": "^3.119.0",
+    "prismarine-windows": "^2.10.0"
+  },
+  "devDependencies": {
+    "tsup": "^9.0.0"
+  }
+}

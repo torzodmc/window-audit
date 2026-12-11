@@ -1,0 +1,46 @@
+{
+  "schema": "window-audit.expected/1",
+  "version": "1.21.1",
+  "finalWindows": [
+    {
+      "id": 0,
+      "open": false,
+      "slotCount": 46,
+      "slotsHash": "sha256:54cff4bf3a5a6bd2cc42fcef2c40c31433adeeab5d2032234cda3a64c9c77212",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": null,
+      "activeGhosts": [],
+      "title": null
+    },
+    {
+      "id": 2,
+      "open": false,
+      "slotCount": 63,
+      "slotsHash": "sha256:75c8a03a1539afd51d03b4e41e1a9f5de33498434dfaef592b594e1f3173d8ff",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": 1,
+      "activeGhosts": [],
+      "title": "Chest"
+    }
+  ],
+  "clicks": [],
+  "resyncs": [
+    {
+      "windowId": 2,
+      "causes": [
+        "full-content"
+      ],
+      "changedSlots": [
+        13
+      ],
+      "stateBefore": 0,
+      "stateAfter": 1,
+      "contentKind": "full"
+    }
+  ],
+  "ghostsOpened": [],
+  "stats": {
+    "packets": 3,
+    "warnings": 0
+  }
+}

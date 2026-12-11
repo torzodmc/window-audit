@@ -1,0 +1,16 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "baseUrl": ".",
+    "paths": {
+      "@window-audit/protocol": ["packages/protocol/src/index.ts"],
+      "@window-audit/journal": ["packages/journal/src/index.ts"],
+      "@window-audit/core": ["packages/core/src/index.ts"],
+      "@window-audit/mutator": ["packages/mutator/src/index.ts"],
+      "@window-audit/proxy": ["packages/proxy/src/index.ts"],
+      "@window-audit/testkit": ["packages/testkit/src/index.ts"]
+    }
+  },
+  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "scripts/**/*.ts"]
+}

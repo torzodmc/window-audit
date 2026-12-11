@@ -1,0 +1,41 @@
+name: integration
+
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  docker:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Start Paper servers
+        run: docker compose -f docker-compose.test.yml up -d --wait
+      - name: Run integration tests
+        env:
+          WINDOW_AUDIT_INTEGRATION: '1'
+        run: pnpm test:integration
+      - name: Upload artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integration-artifacts
+          path: |
+            fixtures/**/tmp
+            journals
+          if-no-files-found: ignore
+          retention-days: 7
+      - name: Stop servers
+        if: always()
+        run: docker compose -f docker-compose.test.yml down -v

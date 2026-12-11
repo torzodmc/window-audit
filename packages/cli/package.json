@@ -1,0 +1,41 @@
+{
+  "name": "@window-audit/cli",
+  "version": "0.1.0",
+  "description": "Command line inspector for window-audit journals",
+  "license": "MIT",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "window-audit": "./dist/index.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": ["dist"],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --clean --target node22"
+  },
+  "dependencies": {
+    "@window-audit/core": "workspace:*",
+    "@window-audit/journal": "workspace:*",
+    "@window-audit/mutator": "workspace:*",
+    "@window-audit/protocol": "workspace:*",
+    "@window-audit/proxy": "workspace:*",
+    "commander": "^15.1.0",
+    "minecraft-data": "^3.119.0"
+  },
+  "devDependencies": {
+    "@window-audit/testkit": "workspace:*",
+    "tsup": "^9.0.0"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://window-audit.dev/schemas/window-audit.expected.schema.json",
+  "title": "Window Audit fixture expectation",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["schema", "version", "finalWindows", "clicks"],
+  "properties": {
+    "schema": { "const": "window-audit.expected/1" },
+    "version": { "type": "string" },
+    "finalWindows": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["id", "open", "slotCount"],
+        "properties": {
+          "id": { "type": "integer" },
+          "open": { "type": "boolean" },
+          "slotCount": { "type": "integer" },
+          "slotsHash": { "type": ["string", "null"] },
+          "cursorHash": { "type": ["string", "null"] },
+          "cursorNote": { "type": "string" },
+          "stateId": { "type": ["integer", "null"] },
+          "activeGhosts": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "clicks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "outcome"],
+        "properties": {
+          "id": { "type": "string" },
+          "outcome": {
+            "enum": ["accepted", "ignored", "timed-out", "resynced", "abandoned"]
+          },
+          "evidence": { "type": ["string", "null"] },
+          "confidence": { "enum": ["high", "medium", "low"] }
+        }
+      }
+    },
+    "resyncs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["windowId", "causes"],
+        "properties": {
+          "windowId": { "type": "integer" },
+          "causes": { "type": "array", "items": { "type": "string" } },
+          "changedSlots": { "type": "array", "items": { "type": "integer" } }
+        }
+      }
+    },
+    "ghostsOpened": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": true,
+        "required": ["windowId", "key"],
+        "properties": {
+          "windowId": { "type": "integer" },
+          "key": { "type": "string" },
+          "resolvedBy": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": true,
+      "properties": {
+        "packets": { "type": "integer" },
+        "warnings": { "type": "integer" }
+      }
+    }
+  }
+}

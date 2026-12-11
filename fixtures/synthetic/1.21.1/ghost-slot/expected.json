@@ -1,0 +1,49 @@
+{
+  "schema": "window-audit.expected/1",
+  "version": "1.21.1",
+  "finalWindows": [
+    {
+      "id": 0,
+      "open": false,
+      "slotCount": 46,
+      "slotsHash": "sha256:54cff4bf3a5a6bd2cc42fcef2c40c31433adeeab5d2032234cda3a64c9c77212",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": null,
+      "activeGhosts": [],
+      "title": null
+    },
+    {
+      "id": 2,
+      "open": false,
+      "slotCount": 63,
+      "slotsHash": "sha256:80ab77ec756c152f205bc1c4e1a18823b35751c505008a45d39fe1953cc77ef1",
+      "cursorHash": "sha256:95d5945d926df5530b9941287521c8056f63bf0dc30b808a0e4ccbdaeae4bde8",
+      "stateId": 2,
+      "activeGhosts": [],
+      "title": "Chest"
+    }
+  ],
+  "clicks": [
+    {
+      "id": "pc-3",
+      "outcome": "accepted",
+      "evidence": "state-advance-match",
+      "confidence": "medium"
+    }
+  ],
+  "resyncs": [],
+  "ghostsOpened": [
+    {
+      "windowId": 2,
+      "key": "slot:14",
+      "culpritPendingIds": [
+        "pc-3"
+      ],
+      "resolvedBy": "server-sync"
+    }
+  ],
+  "stats": {
+    "packets": 5,
+    "warnings": 0
+  }
+}

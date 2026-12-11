@@ -1,0 +1,14 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+journals/
+fixtures/**/tmp/
+.env
+.env.*
+!.env.example
+tmp/
+.playwright-mcp/
+.lint.out
+.DS_Store
+Thumbs.db

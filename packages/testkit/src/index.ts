@@ -1,0 +1,36 @@
+export {
+  type ClickInput,
+  type ContentInput,
+  FixtureBuilder,
+  type FixtureHeaderOptions,
+  type FixtureWriteOptions,
+  journalFor,
+  type OpenWindowInput,
+  type SetSlotInput,
+} from './builder.js';
+export {
+  type ExpectedClick,
+  type ExpectedFixture,
+  type ExpectedGhost,
+  type ExpectedResync,
+  type ExpectedWindow,
+  expectedFromReplay,
+  expectFixtures,
+  FixtureAssertionError,
+  type FixtureEvent,
+  type FixtureReplay,
+  replayFixture,
+} from './expect.js';
+export {
+  diamond,
+  dirt,
+  encodeSlot,
+  encodeSlots,
+  item,
+  menuId,
+  nbtTitle,
+  slots,
+  stick,
+  stone,
+  type TestItem,
+} from './items.js';

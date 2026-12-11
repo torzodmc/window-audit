@@ -1,0 +1,182 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://window-audit.dev/schemas/window-audit.rules.schema.json",
+  "title": "Window Audit rules",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "rules"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema": { "const": "window-audit.rules/1" },
+    "rules": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/rule" }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "match", "actions"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-_]*$" },
+        "enabled": { "type": "boolean", "default": true },
+        "priority": { "type": "number", "default": 0 },
+        "match": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["dir", "name"],
+          "properties": {
+            "dir": { "enum": ["clientbound", "serverbound", "*"] },
+            "name": {
+              "oneOf": [
+                { "type": "string" },
+                { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+              ]
+            },
+            "where": { "$ref": "#/$defs/condition" }
+          }
+        },
+        "when": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "windowId": { "type": "integer" },
+            "windowOpen": { "type": "boolean" },
+            "pendingCount": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "min": { "type": "integer", "minimum": 0 },
+                "max": { "type": "integer", "minimum": 0 }
+              }
+            },
+            "stateId": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "eq": { "type": "integer" },
+                "gte": { "type": "integer" },
+                "lte": { "type": "integer" }
+              }
+            },
+            "first": { "type": "boolean" },
+            "everyNth": { "type": "integer", "minimum": 1 }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/action" }
+        },
+        "limit": { "type": "integer", "minimum": 1 },
+        "stop": { "type": "boolean", "default": false }
+      }
+    },
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["field"],
+          "properties": {
+            "field": { "type": "string" },
+            "eq": {},
+            "neq": {},
+            "gt": { "type": "number" },
+            "gte": { "type": "number" },
+            "lt": { "type": "number" },
+            "lte": { "type": "number" },
+            "in": { "type": "array" },
+            "exists": { "type": "boolean" },
+            "matches": { "type": "string", "maxLength": 1024 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["all"],
+          "properties": { "all": { "type": "array", "items": { "$ref": "#/$defs/condition" } } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["any"],
+          "properties": { "any": { "type": "array", "items": { "$ref": "#/$defs/condition" } } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["not"],
+          "properties": { "not": { "$ref": "#/$defs/condition" } }
+        }
+      ]
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type"],
+          "properties": { "type": { "const": "drop" } }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "ms"],
+          "properties": {
+            "type": { "const": "delay" },
+            "ms": { "type": "integer", "minimum": 0, "maximum": 60000 }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "set"],
+          "properties": {
+            "type": { "const": "patch" },
+            "set": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["path", "value"],
+                "properties": {
+                  "path": { "type": "string" },
+                  "value": {}
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "value"],
+          "properties": { "type": { "const": "replace" }, "value": {} }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "dir", "name", "data"],
+          "properties": {
+            "type": { "const": "inject" },
+            "dir": { "enum": ["clientbound", "serverbound"] },
+            "name": { "type": "string" },
+            "data": {}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["type", "label"],
+          "properties": {
+            "type": { "const": "marker" },
+            "label": { "type": "string" },
+            "data": {}
+          }
+        }
+      ]
+    }
+  }
+}
