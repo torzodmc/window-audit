@@ -95,6 +95,21 @@ function withCount(item: ItemStack, count: number): ItemStack | null {
 }
 
 /**
+ * 1.21.5+ replaced full-item click slots with `HashedSlot` (CRC32C component
+ * hashes). window-audit cannot compute those hashes, so refuse to emit a
+ * packet that the server would reject or silently correct.
+ */
+function assertExactClickPrediction(capabilities: ProtocolCapabilities): void {
+  if (capabilities.exactClickPrediction) return;
+  throw new MutatorError(
+    'UNSUPPORTED_VERSION',
+    `window-audit cannot build exact click packets for Minecraft ${capabilities.minecraftVersion}: ` +
+      '1.21.5+ encodes changedSlots/cursorItem as HashedSlot component hashes. ' +
+      'Action building is gated at 1.21.4; use raw replay or a hashed-safe action layer.',
+  );
+}
+
+/**
  * Builds protocol-correct clicks/drags and registers each intent with the
  * analyzer *before* writing it to the wire. It never implements game rules.
  */
@@ -194,6 +209,7 @@ export class Mutator {
    * (as on the wire) and timeout.
    */
   async drag(request: DragRequest): Promise<MutatorResult[]> {
+    assertExactClickPrediction(this.audit.capabilitiesView());
     const snapshot = this.resolveWindow(request.windowId);
     const mask = DRAG_MASKS[request.button];
     if (!mask) throw new MutatorError('INVALID_DRAG', `invalid drag button ${request.button}`);
@@ -304,6 +320,7 @@ export class Mutator {
     changedSlots?: Array<{ location: number; item: ItemStack | null }>;
     cursorItem?: ItemStack | null;
   }): Promise<MutatorResult> {
+    assertExactClickPrediction(this.audit.capabilitiesView());
     const snapshot = this.resolveWindow(input.windowId);
     this.assertSlot(snapshot, input.slot);
     if (this.requireSettled && snapshot.pending.length > 0) {

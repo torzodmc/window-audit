@@ -12,6 +12,7 @@ export type MutatorErrorCode =
   | 'RATE_LIMITED'
   | 'NO_TRANSPORT'
   | 'STALE_STATE'
+  | 'UNSUPPORTED_VERSION'
   | 'RULE_INVALID'
   | 'RULE_APPLY_FAILED';
 

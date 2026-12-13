@@ -215,21 +215,52 @@ export class WindowProxy {
   async stop(): Promise<void> {
     if (!this.started) return;
     this.started = false;
+
+    // Close sessions before the listener. server.close() waits for open client
+    // sockets, so closing it first deadlocks whenever a client is still
+    // attached (for example after a failed login).
+    await this.closeAllSessions('proxy-stop', 5_000);
+
     const server = this.server;
     this.server = null;
     if (server) {
       await new Promise<void>((resolve) => {
-        try {
-          server.close(() => resolve());
-        } catch {
+        let settled = false;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        const finish = (): void => {
+          if (settled) return;
+          settled = true;
+          if (timer !== undefined) clearTimeout(timer);
           resolve();
+        };
+        timer = setTimeout(finish, 5_000);
+        try {
+          server.close(finish);
+        } catch {
+          finish();
         }
       });
     }
-    await Promise.all(
-      [...this.sessionsById.values()].map((session) => this.closeSession(session, 'proxy-stop')),
-    );
+
+    // A client may have completed login while the listener was closing.
+    await this.closeAllSessions('proxy-stop', 2_000);
     this.endpoint = null;
+  }
+
+  /** Close every live session, but never let a stuck flush block shutdown. */
+  private async closeAllSessions(reason: string, timeoutMs: number): Promise<void> {
+    const sessions = [...this.sessionsById.values()];
+    if (sessions.length === 0) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    await Promise.race([
+      Promise.allSettled(sessions.map((session) => this.closeSession(session, reason))).then(
+        () => undefined,
+      ),
+      new Promise<void>((resolve) => {
+        timer = setTimeout(resolve, timeoutMs);
+      }),
+    ]);
+    if (timer !== undefined) clearTimeout(timer);
   }
 
   sessions(): ProxySessionInfo[] {

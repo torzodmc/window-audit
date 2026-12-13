@@ -227,8 +227,14 @@ Microsoft-authenticated upstreams. Online-mode clients are out of scope for 0.1.
 ## Versions
 
 Fixture-gated: **1.20.4**, **1.21.1**, **1.21.4**. Other 1.20.x/1.21.x versions
-are accepted when `minecraft-data` resolves the state-ID packet shapes. Anything
-below 1.20 throws `UnsupportedVersionError`.
+are accepted for observation when `minecraft-data` resolves the state-ID packet
+shapes. Anything below 1.20 throws `UnsupportedVersionError`.
+
+**Exact action building is gated at 1.21.4.** 1.21.5+ changed
+`window_click.changedSlots` and `cursorItem` to `HashedSlot` values carrying
+CRC32C component hashes. Those versions still resolve for auditing, but the
+mutator throws `UNSUPPORTED_VERSION` instead of emitting a packet the server
+would reject or correct. Use raw replay or a hashed-safe action layer there.
 
 ## CLI
 
@@ -252,6 +258,8 @@ validation failed, `4` fixture assertion failed.
   window types are still modeled by slot count but lose layout-only features.
 - No legacy (<1.20) support, no cross-version translation, no online-mode
   downstream clients.
+- No CRC32C component hasher. Exact click building is limited to 1.21.4; 1.21.5+
+  is observational/raw-replay only.
 - Online action replay reproduces scenarios, not exact server state.
 
 ## Development

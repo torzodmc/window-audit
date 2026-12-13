@@ -21,6 +21,8 @@ describe('capabilities', () => {
       titleKind: 'nbt',
       itemShape: 'nbt',
       windowTypeKind: 'varint',
+      clickSlotShape: 'full-item',
+      exactClickPrediction: true,
     },
     {
       version: '1.21.1',
@@ -28,6 +30,8 @@ describe('capabilities', () => {
       titleKind: 'nbt',
       itemShape: 'components',
       windowTypeKind: 'registry',
+      clickSlotShape: 'full-item',
+      exactClickPrediction: true,
     },
     {
       version: '1.21.4',
@@ -35,10 +39,20 @@ describe('capabilities', () => {
       titleKind: 'nbt',
       itemShape: 'components',
       windowTypeKind: 'registry',
+      clickSlotShape: 'full-item',
+      exactClickPrediction: true,
     },
   ] as const)(
     'resolves capabilities for $version',
-    ({ version, protocol, titleKind, itemShape, windowTypeKind }) => {
+    ({
+      version,
+      protocol,
+      titleKind,
+      itemShape,
+      windowTypeKind,
+      clickSlotShape,
+      exactClickPrediction,
+    }) => {
       const cap = resolveCapabilities(version);
 
       expect(cap.requestedVersion).toBe(version);
@@ -50,6 +64,8 @@ describe('capabilities', () => {
       expect(cap.titleKind).toBe(titleKind);
       expect(cap.itemShape).toBe(itemShape);
       expect(cap.windowTypeKind).toBe(windowTypeKind);
+      expect(cap.clickSlotShape).toBe(clickSlotShape);
+      expect(cap.exactClickPrediction).toBe(exactClickPrediction);
       expect(cap.packets).toEqual({
         openWindow: 'open_window',
         closeWindow: 'close_window',
@@ -61,6 +77,15 @@ describe('capabilities', () => {
       });
     },
   );
+
+  it('resolves 1.21.5+ for observation but gates exact click prediction', () => {
+    const cap = resolveCapabilities('1.21.5');
+
+    expect(cap.protocolVersion).toBe(770);
+    expect(cap.clickSlotShape).toBe('hashed');
+    expect(cap.exactClickPrediction).toBe(false);
+    expect(isSupportedVersion('1.21.5')).toBe(true);
+  });
 
   it.each(['1.16.5', '1.19.4'])('rejects %s with UnsupportedVersionError', (version) => {
     expect(() => resolveCapabilities(version)).toThrowError(UnsupportedVersionError);

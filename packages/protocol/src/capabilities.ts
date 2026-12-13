@@ -1,6 +1,6 @@
 import minecraftData from 'minecraft-data';
 import { UnsupportedVersionError } from './errors.js';
-import { SUPPORTED_MIN_PROTOCOL } from './versions.js';
+import { HASHED_CLICK_MIN_PROTOCOL, SUPPORTED_MIN_PROTOCOL } from './versions.js';
 
 export interface ProtocolCapabilities {
   requestedVersion: string;
@@ -12,6 +12,13 @@ export interface ProtocolCapabilities {
   windowTypeKind: 'varint' | 'registry';
   titleKind: 'json' | 'nbt';
   itemShape: 'nbt' | 'components';
+  /** Wire shape of `window_click.changedSlots` / `cursorItem`. */
+  clickSlotShape: 'full-item' | 'hashed';
+  /**
+   * False when click slots are component hashes (1.21.5+). The audit still
+   * models state, but the mutator must not build click packets.
+   */
+  exactClickPrediction: boolean;
   packets: {
     openWindow: 'open_window';
     closeWindow: 'close_window';
@@ -87,6 +94,9 @@ function unsupportedShape(version: string, detail: string): UnsupportedVersionEr
  * Resolve version capabilities through minecraft-data. Results are cached and
  * deeply frozen. Throws UnsupportedVersionError for unknown versions, versions
  * below 1.20, and versions without the required state-ID packet fields.
+ *
+ * 1.21.5+ resolves for observation, but `exactClickPrediction` is false because
+ * the click wire format switched to CRC32C component hashes (`HashedSlot`).
  */
 export function resolveCapabilities(version: string): ProtocolCapabilities {
   if (typeof version !== 'string' || version.trim() === '') {
@@ -181,6 +191,9 @@ export function resolveCapabilities(version: string): ProtocolCapabilities {
     windowTypeKind: protocolVersion >= 766 ? ('registry' as const) : ('varint' as const),
     titleKind: protocolVersion >= 765 ? ('nbt' as const) : ('json' as const),
     itemShape: protocolVersion >= 766 ? ('components' as const) : ('nbt' as const),
+    clickSlotShape:
+      protocolVersion >= HASHED_CLICK_MIN_PROTOCOL ? ('hashed' as const) : ('full-item' as const),
+    exactClickPrediction: protocolVersion < HASHED_CLICK_MIN_PROTOCOL,
     packets,
   });
 

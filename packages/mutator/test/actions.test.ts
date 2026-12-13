@@ -181,6 +181,18 @@ describe('Mutator packet building', () => {
     expect(sent[0]!.data.cursorItem).toEqual({ itemCount: 64, itemId: 1 });
   });
 
+  it('refuses exact clicks on 1.21.5+ hashed-slot versions', async () => {
+    const { sent, mutator } = setup({ version: '1.21.5' });
+
+    await expect(mutator.click({ slot: 13, button: 0 })).rejects.toMatchObject({
+      code: 'UNSUPPORTED_VERSION',
+    });
+    await expect(mutator.drag({ button: 'left', slots: [13] })).rejects.toMatchObject({
+      code: 'UNSUPPORTED_VERSION',
+    });
+    expect(sent).toEqual([]);
+  });
+
   it('returns not-settled immediately in dry-run mode', async () => {
     const { sent, mutator } = setup({ dryRun: true });
     const result = await mutator.click({ slot: 13, button: 0, timeoutMs: 5 });
