@@ -206,9 +206,21 @@ export class WindowProxy {
     });
 
     this.started = true;
-    const port = server.port ?? config.listen.port;
-    this.endpoint = { host: config.listen.host, port };
-    this.log.info(`listening on ${config.listen.host}:${port} for ${config.version}`);
+    // minecraft-protocol does not expose `.port`; read the bound socket so an
+    // ephemeral (`listen.port: 0`) proxy reports its real port instead of 0.
+    const address = server.socketServer?.address();
+    const boundPort =
+      typeof address === 'object' && address !== null
+        ? address.port
+        : (server.port ?? config.listen.port);
+    if (!Number.isInteger(boundPort) || boundPort <= 0) {
+      this.started = false;
+      await this.closeServer(server);
+      this.server = null;
+      throw new ProxyError('LISTEN_FAILED', 'proxy listener did not report a bound port');
+    }
+    this.endpoint = { host: config.listen.host, port: boundPort };
+    this.log.info(`listening on ${config.listen.host}:${boundPort} for ${config.version}`);
     return this.endpoint;
   }
 
@@ -223,28 +235,31 @@ export class WindowProxy {
 
     const server = this.server;
     this.server = null;
-    if (server) {
-      await new Promise<void>((resolve) => {
-        let settled = false;
-        let timer: ReturnType<typeof setTimeout> | undefined;
-        const finish = (): void => {
-          if (settled) return;
-          settled = true;
-          if (timer !== undefined) clearTimeout(timer);
-          resolve();
-        };
-        timer = setTimeout(finish, 5_000);
-        try {
-          server.close(finish);
-        } catch {
-          finish();
-        }
-      });
-    }
+    if (server) await this.closeServer(server);
 
     // A client may have completed login while the listener was closing.
     await this.closeAllSessions('proxy-stop', 2_000);
     this.endpoint = null;
+  }
+
+  /** Close the listener, but never let a stuck socket block shutdown. */
+  private async closeServer(server: ProxyServer): Promise<void> {
+    await new Promise<void>((resolve) => {
+      let settled = false;
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const finish = (): void => {
+        if (settled) return;
+        settled = true;
+        if (timer !== undefined) clearTimeout(timer);
+        resolve();
+      };
+      timer = setTimeout(finish, 5_000);
+      try {
+        server.close(finish);
+      } catch {
+        finish();
+      }
+    });
   }
 
   /** Close every live session, but never let a stuck flush block shutdown. */

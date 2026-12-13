@@ -25,6 +25,8 @@ export interface ProxyPeer {
 
 export interface ProxyServer {
   port?: number;
+  /** Node's net.Server surface; used to resolve ephemeral (`listen.port: 0`) ports. */
+  socketServer?: { address(): { port: number } | string | null };
   on(event: 'login', listener: (client: ProxyPeer) => void): unknown;
   on(event: 'playerJoin', listener: (client: ProxyPeer) => void): unknown;
   on(event: 'listening', listener: () => void): unknown;

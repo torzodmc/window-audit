@@ -99,6 +99,17 @@ class FakeTransport implements ProxyTransport {
   }
 }
 
+/** Emulates a real listener bound to an ephemeral port. */
+class EphemeralTransport extends FakeTransport {
+  override createServer(options: Record<string, unknown>): ProxyServer {
+    const server = super.createServer(options) as ProxyServer & {
+      socketServer: { address(): { port: number } };
+    };
+    server.socketServer = { address: () => ({ port: 43210 }) };
+    return server;
+  }
+}
+
 const empty = { itemCount: 0 };
 const stone = { itemCount: 64, itemId: 1 };
 const nbtTitle = (text: string) => ({
@@ -187,6 +198,23 @@ function connect(
 const packetMeta = (name: string): ProxyPacketMeta => ({ name, state: 'play' });
 
 describe('proxy forwarding and recording', () => {
+  it('reports the bound port when listening on an ephemeral port', async () => {
+    const dir = await tempDir();
+    const config = parseProxyConfig({
+      version: '1.21.4',
+      listen: { host: '127.0.0.1', port: 0 },
+      recording: { enabled: false, mode: 'containers', path: dir, redaction: 'none' },
+      logging: { level: 'silent' },
+    });
+    const transport = new EphemeralTransport();
+    const proxy = new WindowProxy({ config, transport, rules: [] });
+    cleanups.push(async () => proxy.stop());
+
+    const endpoint = await proxy.start();
+    expect(endpoint.port).toBe(43210);
+    expect(proxy.address?.port).toBe(43210);
+  });
+
   it('records container packets before forwarding and analyzes clicks', async () => {
     const { proxy, transport, server } = await makeProxy();
     const { client, target } = connect(server, transport, 'AuditBot');
