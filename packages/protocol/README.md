@@ -77,6 +77,10 @@ const rec = normalizePacket(cap, 'clientbound', 'window_items', rawPacketData);
   `set_slot` carries `windowId`, `stateId`, `slot`, `item`.
 - `set_slot.slot === -1` targets the cursor; `window_click` uses
   `changedSlots[].location === -1` for the cursor and also sends `cursorItem`.
+- On 1.21.5+, click slots are `option<HashedSlot>`. An empty option decodes as
+  `undefined`, which canonical suite/1 JSON omits from objects; the normalizer
+  maps an omitted hashed `changedSlots[].item` or `cursorItem` to `null`.
+  Full-item-era packets still require both fields.
 - 1.20.4 empty slots are `{ present: false }`; 1.20.5+ empty slots are
   `{ itemCount: 0 }`.
 - 1.20.4 NBT lives in `nbtData`; 1.20.5+ components are `components` plus

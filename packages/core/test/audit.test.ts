@@ -337,6 +337,29 @@ describe('click prediction and settlement', () => {
     expect(harness.audit.ghosts()).toEqual([]);
   });
 
+  it('uses the per-window state when a click carries a larger global state counter', () => {
+    const harness = new Harness();
+    harness.open();
+    harness.content(1, { 13: stone(64) });
+    // Paper uses a global container state counter in serverbound clicks, while
+    // window_items/set_slot expose the window-local counter. The raw click
+    // state remains useful diagnostics metadata but must not gate settlement.
+    harness.click({
+      stateId: 8,
+      changedSlots: [{ location: 13, item: null }],
+      cursorItem: stone(64),
+    });
+    harness.slot(2, 13, null);
+    expect(harness.eventsOf('clickSettled')).toHaveLength(1);
+    expect(harness.eventsOf('clickSettled')[0]).toMatchObject({
+      outcome: 'accepted',
+      evidence: 'state-advance-match',
+      confidence: 'medium',
+    });
+    expect(harness.audit.pending()).toEqual([]);
+    expect(harness.audit.diagnostics().some((d) => d.code === 'STALE_CLICK_STATE')).toBe(true);
+  });
+
   it('settles resynced when full content restores the pre-click values', () => {
     const harness = new Harness();
     harness.open();

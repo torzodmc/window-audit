@@ -43,6 +43,8 @@ export interface PendingClick {
   button: number;
   mode: number;
   stateIdAtSend: number | null;
+  /** Per-window server state at send time; may differ from the packet's global counter. */
+  windowStateIdAtSend: number | null;
   predicted: Prediction | null;
   predictionSource: PendingSource;
   preSlots: Array<import('@window-audit/protocol').ItemStack | null>;

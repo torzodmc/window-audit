@@ -11,6 +11,7 @@ import { describe, expect, it } from 'vitest';
 const cap204 = resolveCapabilities('1.20.4');
 const cap211 = resolveCapabilities('1.21.1');
 const cap214 = resolveCapabilities('1.21.4');
+const cap2111 = resolveCapabilities('1.21.11');
 
 const legacyItem = (id: number, count: number, nbtData?: unknown) => ({
   present: true as const,
@@ -244,6 +245,28 @@ describe('normalizePacket', () => {
       expect(
         normalizePacket(cap214, 'serverbound', 'set_creative_slot', { slot: 5, item: raw }),
       ).toEqual({ kind: 'creativeSlot', slot: 5, item: canonicalizeItem(raw) });
+    });
+
+    it('treats omitted optional hashed click items as empty on 1.21.5+', () => {
+      expect(
+        normalizePacket(cap2111, 'serverbound', 'window_click', {
+          windowId: 1,
+          stateId: 5,
+          slot: 0,
+          mouseButton: 0,
+          mode: 0,
+          changedSlots: [{ location: 0 }],
+        }),
+      ).toEqual({
+        kind: 'click',
+        windowId: 1,
+        stateId: 5,
+        slot: 0,
+        button: 0,
+        mode: 0,
+        changedSlots: [{ location: 0, item: null }],
+        cursorItem: null,
+      });
     });
   });
 

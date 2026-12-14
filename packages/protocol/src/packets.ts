@@ -199,20 +199,24 @@ export function normalizePacket(
     if (dir !== 'serverbound') return null;
     const payload = payloadObject(name, data);
     const changedSlotsRaw = requireArray(name, payload, 'changedSlots');
+    const hashedClick = cap.clickSlotShape === 'hashed';
     const changedSlots = changedSlotsRaw.map((entry, index) => {
       const label = `changedSlots[${index}]`;
       if (typeof entry !== 'object' || entry === null || Array.isArray(entry)) {
         throw malformed(name, `${label} must be an object`);
       }
       const slot = entry as Record<string, unknown>;
-      requireField(name, slot, 'item');
+      // On 1.21.5+, empty option<HashedSlot> values decode as undefined. The
+      // suite/1 canonical JSON encoder omits undefined object fields, so an
+      // omitted item is the canonical representation of an empty hashed slot.
+      if (!hashedClick) requireField(name, slot, 'item');
       return {
         location: requireNumber(name, slot, 'location'),
         item: canonicalizeItem(slot.item),
       };
     });
 
-    requireField(name, payload, 'cursorItem');
+    if (!hashedClick) requireField(name, payload, 'cursorItem');
 
     return {
       kind: 'click',

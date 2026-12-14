@@ -740,6 +740,7 @@ export class WindowAudit {
       button,
       mode,
       stateIdAtSend: stateId,
+      windowStateIdAtSend: window.stateId,
       predicted: prediction,
       predictionSource: prediction ? 'packet' : 'none',
       preSlots,
@@ -828,7 +829,7 @@ export class WindowAudit {
     const candidates = window.pending.filter((pending) => {
       if (pending.predicted === null || pending.predicted.empty) return false;
       if (backwards) return true;
-      return pending.stateIdAtSend === null || pending.stateIdAtSend < window.stateId!;
+      return pending.windowStateIdAtSend === null || pending.windowStateIdAtSend < window.stateId!;
     });
     if (candidates.length === 0) return;
 
@@ -865,7 +866,7 @@ export class WindowAudit {
         return false;
       }
       if (backwards) return true;
-      return pending.stateIdAtSend === null || pending.stateIdAtSend < window.stateId!;
+      return pending.windowStateIdAtSend === null || pending.windowStateIdAtSend < window.stateId!;
     });
     if (candidates.length === 0) return;
 
@@ -914,7 +915,7 @@ export class WindowAudit {
   private registerLateEvidence(window: WindowInternal, stateId: number, t: number): void {
     for (const pending of window.settled) {
       if (pending.outcome !== 'timed-out' && pending.outcome !== 'ignored') continue;
-      if (pending.stateIdAtSend !== null && pending.stateIdAtSend >= stateId) continue;
+      if (pending.windowStateIdAtSend !== null && pending.windowStateIdAtSend >= stateId) continue;
       if (pending.lateEvidence.some((entry) => entry.kind === 'content-after-settlement')) continue;
       if (!pending.predicted || pending.predicted.empty) continue;
       const content = { slots: window.serverSlots, cursor: window.serverCursor };
