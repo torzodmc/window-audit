@@ -77,7 +77,10 @@ describe.skipIf(!enabled)('Paper integration', () => {
         client = null;
         await proxy.stop();
 
-        const journal = await readJournal(dir, { strict: false });
+        // The writer opens one subdirectory per session under recording.path.
+        const journalPath = proxy.historySessions().at(-1)?.journalPath;
+        if (!journalPath) throw new Error('proxy did not write a journal');
+        const journal = await readJournal(journalPath, { strict: false });
         expect(journal.header.minecraftVersion).toBe(server.version);
         expect(
           journal.records.some((record) => record.type === 'session' && record.action === 'open'),
