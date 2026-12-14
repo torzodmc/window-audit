@@ -2,6 +2,18 @@ export type { WindowAuditOptions } from './audit.js';
 export { WindowAudit } from './audit.js';
 export type { Clock } from './clock.js';
 export { RealClock, VirtualClock } from './clock.js';
+export type {
+  SuiteDirection,
+  SuitePacketRecord,
+  SuitePacketStream,
+  SuiteProtocolState,
+} from './contract.js';
+export {
+  ingestSuiteRecord,
+  isSuitePacketRecord,
+  SUITE_PACKET_CONTRACT,
+  toAuditRecord,
+} from './contract.js';
 export {
   AuditClosedError,
   ProtocolError,

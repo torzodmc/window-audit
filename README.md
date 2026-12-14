@@ -130,6 +130,31 @@ window-audit proxy --listen 127.0.0.1:25566 --target 127.0.0.1:25565 \
 - `ingestClick(intent)` — register a mutator click before sending
 - `end(reason?)` — close windows, abandon pending, stop accepting input
 
+### Canonical suite/1 ingestion
+
+`@window-audit/core` also accepts the cross-tool `suite.packet/1` record
+directly. The adapter preserves `seq` and `t`, maps `c2s`/`s2c` to
+serverbound/clientbound, and reuses the version's packet-name mapping:
+
+```ts
+import { ingestSuiteRecord, isSuitePacketRecord, WindowAudit } from '@window-audit/core';
+import { resolveCapabilities } from '@window-audit/protocol';
+
+const version = '1.21.4';
+const cap = resolveCapabilities(version);
+const audit = new WindowAudit({ version });
+
+for await (const record of readSuiteJournal()) {
+  if (!isSuitePacketRecord(record)) continue; // markers and footers
+  ingestSuiteRecord(audit, cap, record);
+}
+```
+
+`ingestSuiteRecord` returns `false` for packets the interpreter does not model
+and for `effective`/`synthetic` records — those are interpreter outputs and
+must not be applied twice. `toAuditRecord` exposes the one-record conversion
+without ingesting.
+
 ### Events
 
 | Event | When |
