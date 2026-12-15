@@ -26,6 +26,9 @@
     "minecraft-data": "^3.119.0",
     "prismarine-windows": "^2.10.0"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
     "tsup": "^9.0.0"
   }

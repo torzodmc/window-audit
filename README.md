@@ -68,9 +68,14 @@ pnpm install
 pnpm build
 ```
 
-`0.1.0` is GitHub-only: the packages are not published to npm. Run the CLI from
-the workspace with `pnpm cli`, and consume the libraries through the workspace or
-local file dependencies after building.
+The repository root is an intentionally private pnpm workspace, not a single
+installable package. Install the individual `@window-audit/*` packages from
+release tarballs (or npm after publication), not the workspace root. Release and
+CI jobs build and pack `protocol`, `journal`, `core`, `mutator`, `proxy`, and
+`cli`; each package declares `publishConfig.access: public` and includes its MIT
+license. For a local source checkout, use `pnpm cli` and workspace/file imports
+after building. See [docs/RELEASE.md](docs/RELEASE.md) for the pack/install gate
+and tagged-release contents.
 
 ## Quickstart
 

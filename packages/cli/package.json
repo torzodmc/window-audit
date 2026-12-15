@@ -25,6 +25,9 @@
   "scripts": {
     "build": "tsup src/index.ts --format esm,cjs --dts --sourcemap --clean --target node22"
   },
+  "publishConfig": {
+    "access": "public"
+  },
   "dependencies": {
     "@window-audit/core": "workspace:*",
     "@window-audit/journal": "workspace:*",
