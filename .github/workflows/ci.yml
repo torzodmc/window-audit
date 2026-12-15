@@ -37,6 +37,7 @@ jobs:
       - name: ESM smoke
         run: node --input-type=module -e "import('./packages/core/dist/index.js')"
       - name: Pack workspace packages
+        shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/window-audit-pack"
           for package in protocol journal core mutator proxy cli; do
